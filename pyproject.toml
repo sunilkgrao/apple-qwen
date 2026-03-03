@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ane-train"
+version = "0.1.0"
+description = "ANE-accelerated training and inference for Qwen3.5-35B-A3B on Apple Silicon"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "safetensors>=0.4",
+    "huggingface_hub>=0.20",
+    "transformers>=4.40",
+    "tokenizers>=0.19",
+    "tqdm>=4.66",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+ane-download = "scripts.download_model:download_model"
+ane-infer = "scripts.run_inference:main"
+ane-train = "scripts.run_training:main"
+ane-bench = "scripts.benchmark:main"
+
+[tool.setuptools.packages.find]
+include = ["ane_train*", "scripts*"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
